@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Slayer</title>
+    <style>
+        body {
+            background-color: black;
+            color: white;
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            overflow: hidden;
+        }
+        .screen {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 20px;
+            box-sizing: border-box;
+            opacity: 0;
+            transition: opacity 0.5s ease-in-out;
+        }
+        .screen.visible {
+            opacity: 1;
+        }
+        .hidden {
+            display: none;
+        }
+        h1 {
+            font-size: 2em;
+            margin: 0;
+            animation: fadeInDown 1s ease-out;
+        }
+        p.slogan {
+            font-size: 1.2em;
+            margin: 10px 0 40px 0;
+            animation: fadeInDown 1s ease-out 0.5s;
+            animation-fill-mode: backwards;
+        }
+        button {
+            background: none;
+            border: 1px solid white;
+            color: white;
+            padding: 15px 30px;
+            font-size: 1em;
+            cursor: pointer;
+            margin: 10px 0;
+            transition: background 0.3s, color 0.3s;
+            border-radius: 5px;
+        }
+        button:hover {
+            background: white;
+            color: black;
+        }
+        footer {
+            position: absolute;
+            bottom: 20px;
+            font-size: 0.8em;
+            color: #ccc;
+        }
+        .topic-list {
+            width: 100%;
+            max-width: 400px;
+            list-style: none;
+            padding: 0;
+        }
+        .topic {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin: 10px 0;
+            padding: 10px;
+            border: 1px solid #333;
+            border-radius: 5px;
+            font-size: 1em;
+            color: white;
+            transition: color 0.3s;
+        }
+        .topic-text {
+            flex: 1;
+            text-align: left;
+        }
+        .btn {
+            cursor: pointer;
+            font-size: 1.5em;
+            margin-left: 10px;
+        }
+        ul {
+            list-style-type: disc;
+            text-align: left;
+            max-width: 80%;
+        }
+        h2 {
+            font-size: 1.5em;
+            margin-bottom: 20px;
+        }
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div id="welcome" class="screen">
+        <h1>Bem vindo ao Slayer</h1>
+        <p class="slogan">Seja sua melhor versão!</p>
+        <button onclick="goTo('menu')">Iniciar</button>
+        <footer>dias_tws</footer>
+    </div>
+    <div id="menu" class="screen hidden">
+        <button onclick="goTo('explanation')">EXPLICAÇÃO</button>
+        <button onclick="goTo('looksmaxxing')">LOOKSMAXXING</button>
+        <button onclick="goTo('treinos')">TREINOS</button>
+    </div>
+    <div id="explanation" class="screen hidden">
+        <h2>O Slayer é a sua plataforma completa de auto desenvolvimento masculino moderno</h2>
+        <p>treinos funcionais em casa, disciplina diária, melhoria estética realista e evolução constante. Aqui você não segue modinhas passageiras – você constrói uma versão mais forte, confiante e atraente de si mesmo, passo a passo.</p>
+        <h2>O que você vai encontrar no Slayer?</h2>
+        <ul>
+            <li><strong>Treinos Funcionais em Casa – Sem academia, sem desculpas</strong><br>Rotinas práticas, eficazes e progressivas usando apenas o peso do corpo, elásticos ou itens simples que você já tem em casa.</li>
+            <li><strong>Foco em força real, explosão, resistência e estética funcional:</strong><br>corpo atlético, postura impecável e movimentos que servem para a vida real.</li>
+            <li><strong>Alto desenvolvimento e Mentalidade Slayer</strong><br>Hábitos diários que mudam tudo: sono de qualidade, alimentação estratégica, leitura, meditação ativa, controle emocional e metas mensuráveis.</li>
+            <li><strong>Aqui a disciplina não é punição – é liberdade.</strong><br>Você aprende a comandar sua mente antes de comandar seu corpo.</li>
+            <li><strong>Looksmaxxing Inteligente e Saudável</strong><br>Maximizar sua aparência de forma realista, segura e sustentável – sem pseudociência, cirurgias radicais ou obsessão doentia.</li>
+            <li><strong>O que realmente funciona e move o ponteiro:</strong><br>Cuidados com a pele (rotina simples e barata que entrega resultado visível)</li>
+            <li>Higiene, barba e cabelo alinhados com seu estilo</li>
+            <li>Postura e linguagem corporal que multiplicam sua presença</li>
+            <li>Redução de gordura + ganho de músculo definido (o famoso “recomp”)</li>
+        </ul>
+    </div>
+    <div id="looksmaxxing" class="screen hidden">
+        <ul class="topic-list">
+            <li class="topic"><span class="topic-text">Lavar o rosto 2x por dia</span><span class="btn" onclick="setColor(this.parentNode, 'green')">🟢</span><span class="btn" onclick="setColor(this.parentNode, 'red')">🟥</span></li>
+            <li class="topic"><span class="topic-text">Usar sabonete facial adequado pro seu tipo de pele</span><span class="btn" onclick="setColor(this.parentNode, 'green')">🟢</span><span class="btn" onclick="setColor(this.parentNode, 'red')">🟥</span></li>
+            <li class="topic"><span class="topic-text">Hidratar o rosto diariamente</span><span class="btn" onclick="setColor(this.parentNode, 'green')">🟢</span><span class="btn" onclick="setColor(this.parentNode, 'red')">🟥</span></li>
+            <li class="topic"><span class="topic-text">Passar protetor solar (SPF 30+) todo dia</span><span class="btn" onclick="setColor(this.parentNode, 'green')">🟢</span><span class="btn" onclick="setColor(this.parentNode, 'red')">🟥</span></li>
+            <li class="topic"><span class="topic-text">Mewing (língua no céu da boca o dia todo)</span><span class="btn" onclick="setColor(this.parentNode, 'green')">🟢</span><span class="btn" onclick="setColor(this.parentNode, 'red')">🟥</span></li>
+            <li class="topic"><span class="topic-text">Chewing (mascar goma mastigável dura tipo mastic/falim)</span><span class="btn" onclick="setColor(this.parentNode, 'green')">🟢</span><span class="btn" onclick="setColor(this.parentNode, 'red')">🟥</span></li>
+            <li class="topic"><span class="topic-text">Dormir 8 horas por noite</span><span class="btn" onclick="setColor(this.parentNode, 'green')">🟢</span><span class="btn" onclick="setColor(this.parentNode, 'red')">🟥</span></li>
+            <li class="topic"><span class="topic-text">Dormir de barriga pra cima (pra não amassar o rosto)</span><span class="btn" onclick="setColor(this.parentNode, 'green')">🟢</span><span class="btn" onclick="setColor(this.parentNode, 'red')">🟥</span></li>
+            <li class="topic"><span class="topic-text">Beber 3-4 litros de água por dia</span><span class="btn" onclick="setColor(this.parentNode, 'green')">🟢</span><span class="btn" onclick="setColor(this.parentNode, 'red')">🟥</span></li>
+            <li class="topic"><span class="topic-text">Manter body fat baixo (10-15% pros caras)</span><span class="btn" onclick="setColor(this.parentNode, 'green')">🟢</span><span class="btn" onclick="setColor(this.parentNode, 'red')">🟥</span></li>
+            <li class="topic"><span class="topic-text">Treinar musculação (foco em ombros, peito, costas e pescoço)</span><span class="btn" onclick="setColor(this.parentNode, 'green')">🟢</span><span class="btn" onclick="setColor(this.parentNode, 'red')">🟥</span></li>
+            <li class="topic"><span class="topic-text">Fazer cardio pra queimar gordura</span><span class="btn" onclick="setColor(this.parentNode, 'green')">🟢</span><span class="btn" onclick="setColor(this.parentNode, 'red')">🟥</span></li>
+            <li class="topic"><span class="topic-text">Comer dieta rica em proteína</span><span class="btn" onclick="setColor(this.parentNode, 'green')">🟢</span><span class="btn" onclick="setColor(this.parentNode, 'red')">🟥</span></li>
+            <li class="topic"><span class="topic-text">Evitar açúcar e fast food</span><span class="btn" onclick="setColor(this.parentNode, 'green')">🟢</span><span class="btn" onclick="setColor(this.parentNode, 'red')">🟥</span></li>
+            <li class="topic"><span class="topic-text">Massagem facial / gua sha</span><span class="btn" onclick="setColor(this.parentNode, 'green')">🟢</span><span class="btn" onclick="setColor(this.parentNode, 'red')">🟥</span></li>
+            <li class="topic"><span class="topic-text">Facial icing (gelo no rosto)</span><span class="btn" onclick="setColor(this.parentNode, 'green')">🟢</span><span class="btn" onclick="setColor(this.parentNode, 'red')">🟥</span></li>
+            <li class="topic"><span class="topic-text">Escovar os dentes + fio dental + enxaguante</span><span class="btn" onclick="setColor(this.parentNode, 'green')">🟢</span><span class="btn" onclick="setColor(this.parentNode, 'red')">🟥</span></li>
+            <li class="topic"><span class="topic-text">Raspar a língua (tongue scraper)</span><span class="btn" onclick="setColor(this.parentNode, 'green')">🟢</span><span class="btn" onclick="setColor(this.parentNode, 'red')">🟥</span></li>
+            <li class="topic"><span class="topic-text">Cortar o cabelo com um corte que favoreça seu rosto</span><span class="btn" onclick="setColor(this.parentNode, 'green')">🟢</span><span class="btn" onclick="setColor(this.parentNode, 'red')">🟥</span></li>
+            <li class="topic"><span class="topic-text">Manter barba/estilo facial bem aparado (se tiver)</span><span class="btn" onclick="setColor(this.parentNode, 'green')">🟢</span><span class="btn" onclick="setColor(this.parentNode, 'red')">🟥</span></li>
+            <li class="topic"><span class="topic-text">Modelar sobrancelhas (waxing/threading)</span><span class="btn" onclick="setColor(this.parentNode, 'green')">🟢</span><span class="btn" onclick="setColor(this.parentNode, 'red')">🟥</span></li>
+            <li class="topic"><span class="topic-text">Cuidar das unhas (limpas e cortadas)</span><span class="btn" onclick="setColor(this.parentNode, 'green')">🟢</span><span class="btn" onclick="setColor(this.parentNode, 'red')">🟥</span></li>
+            <li class="topic"><span class="topic-text">Postura reta (chin tucks + ombros pra trás)</span><span class="btn" onclick="setColor(this.parentNode, 'green')">🟢</span><span class="btn" onclick="setColor(this.parentNode, 'red')">🟥</span></li>
+            <li class="topic"><span class="topic-text">Exercícios de pescoço (neck training)</span><span class="btn" onclick="setColor(this.parentNode, 'green')">🟢</span><span class="btn" onclick="setColor(this.parentNode, 'red')">🟥</span></li>
+            <li class="topic"><span class="topic-text">Exfoliar o rosto 2-3x por semana</span><span class="btn" onclick="setColor(this.parentNode, 'green')">🟢</span><span class="btn" onclick="setColor(this.parentNode, 'red')">🟥</span></li>
+            <li class="topic"><span class="topic-text">Depilar corpo (se quiser)</span><span class="btn" onclick="setColor(this.parentNode, 'green')">🟢</span><span class="btn" onclick="setColor(this.parentNode, 'red')">🟥</span></li>
+            <li class="topic"><span class="topic-text">Treinar hunter eyes (exercícios de olhos)</span><span class="btn" onclick="setColor(this.parentNode, 'green')">🟢</span><span class="btn" onclick="setColor(this.parentNode, 'red')">🟥</span></li>
+            <li class="topic"><span class="topic-text">Whiten teeth (clareamento dental)</span><span class="btn" onclick="setColor(this.parentNode, 'green')">🟢</span><span class="btn" onclick="setColor(this.parentNode, 'red')">🟥</span></li>
+            <li class="topic"><span class="topic-text">Suplementos (creatina, zinco, vitamina D, etc)</span><span class="btn" onclick="setColor(this.parentNode, 'green')">🟢</span><span class="btn" onclick="setColor(this.parentNode, 'red')">🟥</span></li>
+            <li class="topic"><span class="topic-text">Bonesmashing (só se souber o que tá fazendo, muito risco)</span><span class="btn" onclick="setColor(this.parentNode, 'green')">🟢</span><span class="btn" onclick="setColor(this.parentNode, 'red')">🟥</span></li>
+            <li class="topic"><span class="topic-text">Thumbpulling / hard mewing extras</span><span class="btn" onclick="setColor(this.parentNode, 'green')">🟢</span><span class="btn" onclick="setColor(this.parentNode, 'red')">🟥</span></li>
+        </ul>
+    </div>
+    <div id="treinos" class="screen hidden">
+        <button onclick="goTo('cardio')">CARDIO</button>
+        <button onclick="goTo('calistenia')">CALISTENIA</button>
+    </div>
+    <div id="cardio" class="screen hidden">
+        <ul class="topic-list">
+            <li class="topic"><span class="topic-text">Polichinelos</span><span class="btn" onclick="setColor(this.parentNode, 'green')">🟢</span><span class="btn" onclick="setColor(this.parentNode, 'red')">🟥</span></li>
+            <li class="topic"><span class="topic-text">Corrida no lugar com joelhos altos</span><span class="btn" onclick="setColor(this.parentNode, 'green')">🟢</span><span class="btn" onclick="setColor(this.parentNode, 'red')">🟥</span></li>
+            <li class="topic"><span class="topic-text">Alpinista (mountain climbers)</span><span class="btn" onclick="setColor(this.parentNode, 'green')">🟢</span><span class="btn" onclick="setColor(this.parentNode, 'red')">🟥</span></li>
+            <li class="topic"><span class="topic-text">Burpees</span><span class="btn" onclick="setColor(this.parentNode, 'green')">🟢</span><span class="btn" onclick="setColor(this.parentNode, 'red')">🟥</span></li>
+            <li class="topic"><span class="topic-text">Agachamento com salto</span><span class="btn" onclick="setColor(this.parentNode, 'green')">🟢</span><span class="btn" onclick="setColor(this.parentNode, 'red')">🟥</span></li>
+            <li class="topic"><span class="topic-text">Afundo com salto alternado</span><span class="btn" onclick="setColor(this.parentNode, 'green')">🟢</span><span class="btn" onclick="setColor(this.parentNode, 'red')">🟥</span></li>
+            <li class="topic"><span class="topic-text">Marcha rápida no lugar (ou joelhos altos low impact)</span><span class="btn" onclick="setColor(this.parentNode, 'green')">🟢</span><span class="btn" onclick="setColor(this.parentNode, 'red')">🟥</span></li>
+            <li class="topic"><span class="topic-text">Saltos laterais de patinador (skater jumps)</span><span class="btn" onclick="setColor(this.parentNode, 'green')">🟢</span><span class="btn" onclick="setColor(this.parentNode, 'red')">🟥</span></li>
+            <li class="topic"><span class="topic-text">Joelhos no peito no salto (tuck jumps)</span><span class="btn" onclick="setColor(this.parentNode, 'green')">🟢</span><span class="btn" onclick="setColor(this.parentNode, 'red')">🟥</span></li>
+            <li class="topic"><span class="topic-text">Abertura e fechamento de pernas na prancha (plank jacks)</span><span class="btn" onclick="setColor(this.parentNode, 'green')">🟢</span><span class="btn" onclick="setColor(this.parentNode, 'red')">🟥</span></li>
+            <li class="topic"><span class="topic-text">Bicicleta no ar (com ritmo rápido)</span><span class="btn" onclick="setColor(this.parentNode, 'green')">🟢</span><span class="btn" onclick="setColor(this.parentNode, 'red')">🟥</span></li>
+            <li class="topic"><span class="topic-text">Calcanhar no glúteo (butt kicks)</span><span class="btn" onclick="setColor(this.parentNode, 'green')">🟢</span><span class="btn" onclick="setColor(this.parentNode, 'red')">🟥</span></li>
+            <li class="topic"><span class="topic-text">Step touch lateral rápido</span><span class="btn" onclick="setColor(this.parentNode, 'green')">🟢</span><span class="btn" onclick="setColor(this.parentNode, 'red')">🟥</span></li>
+            <li class="topic"><span class="topic-text">Socos no ar com deslocamento (shadow boxing)</span><span class="btn" onclick="setColor(this.parentNode, 'green')">🟢</span><span class="btn" onclick="setColor(this.parentNode, 'red')">🟥</span></li>
+            <li class="topic"><span class="topic-text">Andar de urso (bear crawl)</span><span class="btn" onclick="setColor(this.parentNode, 'green')">🟢</span><span class="btn" onclick="setColor(this.parentNode, 'red')">🟥</span></li>
+            <li class="topic"><span class="topic-text">Pular corda imaginária (sem corda)</span><span class="btn" onclick="setColor(this.parentNode, 'green')">🟢</span><span class="btn" onclick="setColor(this.parentNode, 'red')">🟥</span></li>
+            <li class="topic"><span class="topic-text">Toques nos ombros na prancha alta com ritmo</span><span class="btn" onclick="setColor(this.parentNode, 'green')">🟢</span><span class="btn" onclick="setColor(this.parentNode, 'red')">🟥</span></li>
+            <li class="topic"><span class="topic-text">Deslocamento lateral rápido (lateral shuffle)</span><span class="btn" onclick="setColor(this.parentNode, 'green')">🟢</span><span class="btn" onclick="setColor(this.parentNode, 'red')">🟥</span></li>
+            <li class="topic"><span class="topic-text">Salto em estrela (star jumps)</span><span class="btn" onclick="setColor(this.parentNode, 'green')">🟢</span><span class="btn" onclick="setColor(this.parentNode, 'red')">🟥</span></li>
+            <li class="topic"><span class="topic-text">Circuito HIIT: 30s de cada + 15s descanso (burpee + alpinista + joelhos altos)</span><span class="btn" onclick="setColor(this.parentNode, 'green')">🟢</span><span class="btn" onclick="setColor(this.parentNode, 'red')">🟥</span></li>
+        </ul>
+    </div>
+    <div id="calistenia" class="screen hidden">
+        <ul class="topic-list">
+            <li class="topic"><span class="topic-text">Flexão inclinada na parede</span><span class="btn" onclick="setColor(this.parentNode, 'green')">🟢</span><span class="btn" onclick="setColor(this.parentNode, 'red')">🟥</span></li>
+            <li class="topic"><span class="topic-text">Flexão de joelhos no chão</span><span class="btn" onclick="setColor(this.parentNode, 'green')">🟢</span><span class="btn" onclick="setColor(this.parentNode, 'red')">🟥</span></li>
+            <li class="topic"><span class="topic-text">Flexão tradicional (de joelhos ou normal)</span><span class="btn" onclick="setColor(this.parentNode, 'green')">🟢</span><span class="btn" onclick="setColor(this.parentNode, 'red')">🟥</span></li>
+            <li class="topic"><span class="topic-text">Flexão diamante (mãos juntas)</span><span class="btn" onclick="setColor(this.parentNode, 'green')">🟢</span><span class="btn" onclick="setColor(this.parentNode, 'red')">🟥</span></li>
+            <li class="topic"><span class="topic-text">Prancha frontal isométrica</span><span class="btn" onclick="setColor(this.parentNode, 'green')">🟢</span><span class="btn" onclick="setColor(this.parentNode, 'red')">🟥</span></li>
+            <li class="topic"><span class="topic-text">Prancha lateral (cada lado)</span><span class="btn" onclick="setColor(this.parentNode, 'green')">🟢</span><span class="btn" onclick="setColor(this.parentNode, 'red')">🟥</span></li>
+            <li class="topic"><span class="topic-text">Agachamento livre (sentar e levantar)</span><span class="btn" onclick="setColor(this.parentNode, 'green')">🟢</span><span cl
